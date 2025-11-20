@@ -1,0 +1,61 @@
+<div class="max-w-3xl mx-auto p-6">
+  <div class="bg-white p-8 shadow-lg rounded-lg">
+    <h2 class="text-2xl mb-6 font-bold">Actualizar Vacuna</h2>
+
+    <form [formGroup]="form" (ngSubmit)="submit()">
+
+      <!-- Nombre -->
+      <div class="flex flex-col mb-4">
+        <label class="font-semibold mb-2">Nombre *</label>
+        <input
+          pInputText
+          formControlName="name"
+          class="w-full"
+          [class.ng-invalid]="form.get('name')?.invalid && form.get('name')?.touched"
+        />
+      </div>
+
+      <!-- Descripción -->
+      <div class="flex flex-col mb-4">
+        <label class="font-semibold mb-2">Descripción</label>
+        <textarea
+          pInputText
+          formControlName="description"
+          class="w-full min-h-[80px]"
+        ></textarea>
+      </div>
+
+      <!-- Estado -->
+      <div class="flex flex-col mb-4">
+        <label class="font-semibold mb-2">Estado *</label>
+        <p-select
+          formControlName="status"
+          [options]="statusOptions"
+          class="w-full"
+        ></p-select>
+      </div>
+
+      <div class="flex justify-center gap-4 mt-6">
+        <button
+          pButton
+          type="submit"
+          label="Guardar"
+          icon="pi pi-save"
+          class="p-button bg-blue-500 hover:bg-blue-600 text-white"
+          [loading]="loading"
+        ></button>
+
+        <button
+          pButton
+          type="button"
+          label="Cancelar"
+          class="p-button p-button-secondary"
+          icon="pi pi-times"
+          (click)="cancelar()"
+        ></button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<p-toast></p-toast>

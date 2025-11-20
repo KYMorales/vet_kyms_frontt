@@ -1,0 +1,72 @@
+<div class="card p-8">
+  <div class="flex justify-between mb-4 items-center">
+    <h2 class="text-2xl font-bold">Gestión de Procedimientos</h2>
+
+    <p-button 
+      label="Nuevo Procedimiento"
+      icon="pi pi-plus"
+      [routerLink]="['/procedures/create']"
+      styleClass="p-button-success">
+    </p-button>
+  </div>
+
+  <p-table
+    [value]="procedures"
+    [loading]="loading"
+    [paginator]="true"
+    [rows]="10"
+    dataKey="id"
+  >
+    <ng-template pTemplate="header">
+      <tr>
+        <th>ID</th>
+        <th>Mascota</th>
+        <th>Veterinario</th>
+        <th>Procedimiento</th>
+        <th>Descripción</th>
+        <th>Acciones</th>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="body" let-p>
+      <tr>
+        <td>{{ p.id }}</td>
+
+        <td>{{ p.appointment?.pet?.name }}</td>
+
+        <td>
+          {{ p.appointment?.veterinarian?.first_name }}
+          {{ p.appointment?.veterinarian?.last_name }}
+        </td>
+
+        <td>{{ p.name }}</td>
+        <td>{{ p.description }}</td>
+
+        <td>
+          <div class="flex gap-2 justify-center">
+            <p-button
+              icon="pi pi-pencil"
+              [routerLink]="['/procedures/update', p.id]"
+              styleClass="p-button-rounded p-button-warning p-button-text">
+            </p-button>
+
+            <p-button
+              icon="pi pi-trash"
+              (onClick)="confirmDelete(p)"
+              styleClass="p-button-rounded p-button-danger p-button-text">
+            </p-button>
+          </div>
+        </td>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="emptymessage">
+      <tr>
+        <td colspan="6" class="text-center p-4">No hay procedimientos registrados</td>
+      </tr>
+    </ng-template>
+  </p-table>
+</div>
+
+<p-confirmDialog></p-confirmDialog>
+<p-toast></p-toast>

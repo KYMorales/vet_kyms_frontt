@@ -1,0 +1,105 @@
+<div class="card p-8">
+  <div class="flex justify-between items-center mb-4">
+    <h2 class="text-2xl font-bold">Relaciones Receta - Medicamento</h2>
+
+    <p-button
+      label="Nueva Relación"
+      icon="pi pi-plus"
+      [routerLink]="['/prescription-medications/create']"
+      styleClass="p-button-success"
+    ></p-button>
+  </div>
+
+  <p-table
+    [value]="items"
+    [loading]="loading"
+    [paginator]="true"
+    [rows]="10"
+    [rowsPerPageOptions]="[5, 10, 25, 50]"
+    [showCurrentPageReport]="true"
+    currentPageReportTemplate="Mostrando {first} a {last} de {totalRecords} registros"
+    dataKey="id"
+    styleClass="p-datatable-striped"
+    [tableStyle]="{ 'min-width': '70rem' }"
+  >
+    <ng-template pTemplate="header">
+      <tr>
+        <th>ID</th>
+        <th>Mascota</th>
+        <th>Propietario</th>
+        <th>Medicamento</th>
+        <th>Estado</th>
+        <th class="text-center">Acciones</th>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="body" let-item>
+      <tr>
+        <td>{{ item.id }}</td>
+
+        <td>
+          {{ item.prescription?.pet?.name || 'Sin mascota' }}
+        </td>
+
+        <td>
+          <ng-container *ngIf="item.prescription?.pet?.owner; else sinOwner">
+            {{ item.prescription.pet.owner.first_name }}
+            {{ item.prescription.pet.owner.last_name }}
+          </ng-container>
+          <ng-template #sinOwner>-</ng-template>
+        </td>
+
+        <td>
+          {{ item.medication?.name || 'Sin medicamento' }}
+        </td>
+
+        <td>
+          <span
+            class="px-2 py-1 rounded text-xs font-semibold"
+            [ngClass]="item.status === 'active' ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'"
+          >
+            {{ item.status === 'active' ? 'Activo' : 'Inactivo' }}
+          </span>
+        </td>
+
+        <td class="text-center">
+          <div class="flex justify-center gap-2">
+            <p-button
+              icon="pi pi-pencil"
+              [routerLink]="['/prescription-medications/update', item.id]"
+              styleClass="p-button-rounded p-button-text p-button-warning"
+              pTooltip="Editar"
+            ></p-button>
+
+            <p-button
+              icon="pi pi-trash"
+              (onClick)="confirmDelete(item)"
+              styleClass="p-button-rounded p-button-text p-button-danger"
+              pTooltip="Eliminar"
+            ></p-button>
+          </div>
+        </td>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="emptymessage">
+      <tr>
+        <td colspan="6" class="text-center p-4">
+          <div class="flex flex-col items-center gap-3">
+            <i class="pi pi-info-circle text-4xl text-gray-400"></i>
+            <span class="text-gray-500">No se encontraron relaciones receta-medicamento</span>
+            <p-button
+              label="Crear Primera Relación"
+              icon="pi pi-plus"
+              [routerLink]="['/prescription-medications/create']"
+              styleClass="p-button-sm p-button-outlined"
+            ></p-button>
+          </div>
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
+</div>
+
+<p-confirmDialog></p-confirmDialog>
+<p-toast></p-toast>

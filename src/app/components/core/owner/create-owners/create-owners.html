@@ -1,0 +1,117 @@
+<div class="max-w-4xl mx-auto p-6">
+  <div class="bg-white rounded-lg shadow-lg p-8">
+    <h2 class="text-2xl font-bold mb-6 text-gray-800">Crear Nuevo Propietario</h2>
+
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Nombres -->
+        <div class="flex flex-col">
+          <label class="block mb-2 font-semibold text-gray-700">Nombres *</label>
+          <input
+            pInputText
+            formControlName="first_name"
+            class="w-full"
+            [class.ng-invalid]="form.get('first_name')?.invalid && form.get('first_name')?.touched"
+          />
+          <small class="text-red-500 mt-1" *ngIf="getFieldError('first_name')">
+            {{ getFieldError('first_name') }}
+          </small>
+        </div>
+
+        <!-- Apellidos -->
+        <div class="flex flex-col">
+          <label class="block mb-2 font-semibold text-gray-700">Apellidos *</label>
+          <input
+            pInputText
+            formControlName="last_name"
+            class="w-full"
+            [class.ng-invalid]="form.get('last_name')?.invalid && form.get('last_name')?.touched"
+          />
+          <small class="text-red-500 mt-1" *ngIf="getFieldError('last_name')">
+            {{ getFieldError('last_name') }}
+          </small>
+        </div>
+
+        <!-- Teléfono -->
+        <div class="flex flex-col">
+          <label class="block mb-2 font-semibold text-gray-700">Teléfono *</label>
+          <input
+            pInputText
+            formControlName="phone"
+            class="w-full"
+            placeholder="123456789"
+            [class.ng-invalid]="form.get('phone')?.invalid && form.get('phone')?.touched"
+          />
+          <small class="text-red-500 mt-1" *ngIf="getFieldError('phone')">
+            {{ getFieldError('phone') }}
+          </small>
+        </div>
+
+        <!-- Email -->
+        <div class="flex flex-col">
+          <label class="block mb-2 font-semibold text-gray-700">Email</label>
+          <input
+            pInputText
+            type="email"
+            formControlName="email"
+            class="w-full"
+            [class.ng-invalid]="form.get('email')?.invalid && form.get('email')?.touched"
+          />
+          <small class="text-red-500 mt-1" *ngIf="getFieldError('email')">
+            {{ getFieldError('email') }}
+          </small>
+        </div>
+
+        <!-- Dirección -->
+        <div class="flex flex-col md:col-span-2">
+          <label class="block mb-2 font-semibold text-gray-700">Dirección</label>
+          <input
+            pInputText
+            formControlName="address"
+            class="w-full"
+            [class.ng-invalid]="form.get('address')?.invalid && form.get('address')?.touched"
+          />
+          <small class="text-red-500 mt-1" *ngIf="getFieldError('address')">
+            {{ getFieldError('address') }}
+          </small>
+        </div>
+
+        <!-- Estado -->
+        <div class="flex flex-col">
+          <label class="block mb-2 font-semibold text-gray-700">Estado *</label>
+          <p-select
+            formControlName="status"
+            [options]="statusOptions"
+            placeholder="Seleccionar estado"
+            class="w-full"
+          ></p-select>
+        </div>
+      </div>
+
+      <div class="flex justify-center mt-8">
+        <div class="bg-gray-50 rounded-lg p-4 flex gap-4 items-center">
+          <button
+            pButton
+            type="submit"
+            class="p-button bg-blue-500 hover:bg-blue-600 text-white"
+            label="Guardar"
+            icon="pi pi-save"
+            [loading]="loading"
+            [disabled]="loading"
+          ></button>
+          <button
+            pButton
+            type="button"
+            class="p-button p-button-secondary"
+            label="Cancelar"
+            icon="pi pi-times"
+            (click)="cancelar()"
+            [disabled]="loading"
+          ></button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<p-toast></p-toast>

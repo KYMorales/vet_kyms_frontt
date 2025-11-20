@@ -1,0 +1,100 @@
+<div class="max-w-4xl mx-auto p-6">
+  <div class="bg-white rounded-lg shadow-lg p-8">
+    <h2 class="text-2xl font-bold mb-6 text-gray-800">Crear Nueva Receta</h2>
+
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <!-- Mascota -->
+        <div class="md:col-span-2 flex flex-col">
+          <label class="font-semibold mb-2">Mascota *</label>
+          <p-select
+            formControlName="pet_id"
+            [options]="petOptions"
+            placeholder="Seleccionar mascota"
+            class="w-full"
+          ></p-select>
+          <small class="text-red-500" *ngIf="getFieldError('pet_id')">
+            {{ getFieldError('pet_id') }}
+          </small>
+        </div>
+
+        <!-- Cita -->
+        <div class="md:col-span-2 flex flex-col">
+          <label class="font-semibold mb-2">Cita *</label>
+          <p-select
+            formControlName="appointment_id"
+            [options]="appointmentOptions"
+            placeholder="Seleccionar cita"
+            class="w-full"
+          ></p-select>
+          <small class="text-red-500" *ngIf="getFieldError('appointment_id')">
+            {{ getFieldError('appointment_id') }}
+          </small>
+        </div>
+
+        <!-- Medicamentos -->
+        <div class="md:col-span-2 flex flex-col">
+          <label class="font-semibold mb-2">Medicamentos *</label>
+          <p-multiSelect
+            formControlName="medication_ids"
+            [options]="medicationOptions"
+            placeholder="Seleccionar medicamentos"
+            class="w-full"
+            display="chip"
+          ></p-multiSelect>
+          <small class="text-red-500" *ngIf="getFieldError('medication_ids')">
+            {{ getFieldError('medication_ids') }}
+          </small>
+        </div>
+
+        <!-- Notas -->
+        <div class="md:col-span-2 flex flex-col">
+          <label class="font-semibold mb-2">Notas</label>
+          <textarea
+            pInputText
+            formControlName="notes"
+            class="w-full min-h-[100px]"
+          ></textarea>
+        </div>
+
+        <!-- Estado -->
+        <div class="flex flex-col">
+          <label class="font-semibold mb-2">Estado *</label>
+          <p-select
+            formControlName="status"
+            [options]="statusOptions"
+            placeholder="Seleccionar estado"
+            class="w-full"
+          ></p-select>
+        </div>
+      </div>
+
+      <div class="flex justify-center mt-8">
+        <div class="bg-gray-50 rounded-lg p-4 flex gap-4 items-center">
+          <button
+            pButton
+            type="submit"
+            label="Guardar"
+            icon="pi pi-save"
+            class="p-button bg-blue-500 hover:bg-blue-600 text-white"
+            [loading]="loading"
+            [disabled]="loading"
+          ></button>
+
+          <button
+            pButton
+            type="button"
+            label="Cancelar"
+            icon="pi pi-times"
+            class="p-button p-button-secondary"
+            (click)="cancelar()"
+            [disabled]="loading"
+          ></button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<p-toast></p-toast>

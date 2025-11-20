@@ -1,0 +1,113 @@
+<div class="max-w-4xl mx-auto p-6">
+  <div class="bg-white rounded-lg shadow-lg p-8">
+    <h2 class="text-2xl font-bold mb-6 text-gray-800">Editar Cita</h2>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" *ngIf="!loading">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <!-- Mascota -->
+        <div class="flex flex-col md:col-span-2">
+          <label class="block mb-2 font-semibold text-gray-700">Mascota *</label>
+          <p-select
+            formControlName="pet_id"
+            [options]="petOptions"
+            placeholder="Seleccionar mascota"
+            class="w-full"
+          ></p-select>
+          <small class="text-red-500 mt-1" *ngIf="getFieldError('pet_id')">
+            {{ getFieldError('pet_id') }}
+          </small>
+        </div>
+
+        <!-- Veterinario -->
+        <div class="flex flex-col md:col-span-2">
+          <label class="block mb-2 font-semibold text-gray-700">Veterinario *</label>
+          <p-select
+            formControlName="veterinarian_id"
+            [options]="vetOptions"
+            placeholder="Seleccionar veterinario"
+            class="w-full"
+          ></p-select>
+          <small class="text-red-500 mt-1" *ngIf="getFieldError('veterinarian_id')">
+            {{ getFieldError('veterinarian_id') }}
+          </small>
+        </div>
+
+        <!-- Fecha y hora -->
+        <div class="flex flex-col">
+          <label class="block mb-2 font-semibold text-gray-700">Fecha y hora *</label>
+          <input
+            type="datetime-local"
+            formControlName="date"
+            class="w-full border rounded px-3 py-2"
+            [class.ng-invalid]="form.get('date')?.invalid && form.get('date')?.touched"
+          />
+          <small class="text-red-500 mt-1" *ngIf="getFieldError('date')">
+            {{ getFieldError('date') }}
+          </small>
+        </div>
+
+        <!-- Estado -->
+        <div class="flex flex-col">
+          <label class="block mb-2 font-semibold text-gray-700">Estado *</label>
+          <p-select
+            formControlName="status"
+            [options]="statusOptions"
+            placeholder="Seleccionar estado"
+            class="w-full"
+          ></p-select>
+        </div>
+
+        <!-- Motivo -->
+        <div class="flex flex-col md:col-span-2">
+          <label class="block mb-2 font-semibold text-gray-700">Motivo</label>
+          <textarea
+            pInputText
+            formControlName="reason"
+            class="w-full min-h-[80px]"
+          ></textarea>
+        </div>
+
+        <!-- Notas -->
+        <div class="flex flex-col md:col-span-2">
+          <label class="block mb-2 font-semibold text-gray-700">Notas</label>
+          <textarea
+            pInputText
+            formControlName="notes"
+            class="w-full min-h-[100px]"
+          ></textarea>
+        </div>
+
+      </div>
+
+      <div class="flex justify-center mt-8">
+        <div class="bg-gray-50 rounded-lg p-4 flex gap-4 items-center">
+          <button
+            pButton
+            type="submit"
+            class="p-button bg-blue-500 hover:bg-blue-600 text-white"
+            label="Actualizar"
+            icon="pi pi-save"
+            [loading]="loading"
+            [disabled]="loading"
+          ></button>
+          <button
+            pButton
+            type="button"
+            class="p-button p-button-secondary"
+            label="Cancelar"
+            icon="pi pi-times"
+            (click)="cancelar()"
+            [disabled]="loading"
+          ></button>
+        </div>
+      </div>
+    </form>
+
+    <div class="flex justify-center" *ngIf="loading">
+      <i class="pi pi-spin pi-spinner" style="font-size: 2rem"></i>
+    </div>
+  </div>
+</div>
+
+<p-toast></p-toast>
